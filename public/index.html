@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Garden</title>
+</head>
+<body>
+  <h1>Pixel Garden</h1>
+  <p id="message" role="status"></p>
+
+  <!-- Shown when logged out -->
+  <section id="auth-section">
+    <h2>Log in or sign up</h2>
+    <form id="auth-form">
+      <p>
+        <label for="email">Email</label><br>
+        <input id="email" type="email" required autocomplete="email">
+      </p>
+      <p>
+        <label for="password">Password</label><br>
+        <input id="password" type="password" required minlength="8" autocomplete="current-password">
+      </p>
+      <button type="submit" data-action="login">Log in</button>
+      <button type="submit" data-action="register">Sign up</button>
+    </form>
+  </section>
+
+  <!-- Shown when logged in -->
+  <section id="app-section" hidden>
+    <p>
+      Logged in as <strong id="user-email"></strong>
+      <button id="logout">Log out</button>
+    </p>
+
+    <p>
+      <label for="mode">Difficulty</label>
+      <select id="mode">
+        <option value="easy">easy</option>
+        <option value="medium">medium</option>
+        <option value="hard">hard</option>
+      </select>
+    </p>
+
+    <form id="habit-form">
+      <label for="habit-name">New habit</label>
+      <input id="habit-name" maxlength="60" required>
+      <button type="submit">Add</button>
+    </form>
+
+    <h2>My garden <span id="today"></span></h2>
+    <ul id="garden"></ul>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
