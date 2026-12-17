@@ -20,9 +20,10 @@ Today never counts as a missed day because there is still time to do it. "Today"
 
 You need Node 20 or newer and PostgreSQL.
 
-1. Install packages
+1. Go into the backend folder and install packages
 
    ```
+   cd backend
    npm install
    ```
 
@@ -32,7 +33,7 @@ You need Node 20 or newer and PostgreSQL.
    createdb pixel_garden
    ```
 
-3. Copy `.env.example` to `.env` and fill in your database URL and a long random `JWT_SECRET`
+3. Copy `backend/.env.example` to `backend/.env` and fill in your database URL and a long random `JWT_SECRET`
 
 4. Create the tables
 
@@ -46,9 +47,9 @@ You need Node 20 or newer and PostgreSQL.
    npm run dev
    ```
 
-6. Open http://localhost:3000
+6. Open http://localhost:3000 (the server also serves the frontend)
 
-Run the tests with `npm test`.
+Run the tests with `npm test` from the `backend` folder.
 
 ## API
 
@@ -70,14 +71,17 @@ All routes except auth need an `Authorization: Bearer <token>` header.
 ## Project layout
 
 ```
-db/schema.sql        database tables
-scripts/init-db.js   creates the tables
-src/server.js        starts the app
-src/garden.js        the garden rules (no database so it's easy to test)
-src/dates.js         date helpers
-src/routes/          API routes
-public/              plain HTML page for testing
-test/                unit tests
+backend/
+  db/schema.sql        database tables
+  scripts/init-db.js   creates the tables
+  src/server.js        starts the app
+  src/garden.js        the garden rules (no database so it's easy to test)
+  src/dates.js         date helpers
+  src/routes/          API routes
+  test/                unit tests
+frontend/
+  index.html           plain HTML page for testing
+  app.js               talks to the API
 ```
 
 ## To do
