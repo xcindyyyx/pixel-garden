@@ -1,0 +1,22 @@
+/* Puts the eye button inside the right edge of the password box */
+.password-box {
+  position: relative;
+  display: inline-block;
+}
+
+.password-box input {
+  padding-right: 2rem;
+}
+
+.show-password {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  padding: 0.125rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}

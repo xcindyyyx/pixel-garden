@@ -51,6 +51,32 @@ You need Node 20 or newer and PostgreSQL.
 
 Run the tests with `npm test` from the `backend` folder.
 
+The API tests need their own database because they wipe it before every test. Make one with `createdb pixel_garden_test` and set `TEST_DATABASE_URL` in `backend/.env` to point at it. Without it the API tests are skipped and only the garden rule tests run.
+
+## Environment variables
+
+Set these in `backend/.env`. See `backend/.env.example`.
+
+| Variable | What it does |
+| --- | --- |
+| DATABASE_URL | The PostgreSQL database the app uses |
+| JWT_SECRET | Long random string used to sign login tokens |
+| PORT | Port to run on. Defaults to 3000 |
+| AUTH_RATE_LIMIT_MAX | Login and sign up requests allowed per IP in each window. Defaults to 20 |
+| AUTH_RATE_LIMIT_WINDOW_MINUTES | Length of that window in minutes. Defaults to 15 |
+| TEST_DATABASE_URL | Separate database for the API tests. Never use your real one |
+
+## Login protection
+
+There are two layers, like most sites use.
+
+- **Per IP:** each IP address gets 20 login and sign up requests every 15 minutes. After that it gets a 429 error until the window resets
+- **Per account:** 5 wrong passwords in a row lock that account for 10 minutes, even if the right password is used. A correct login before then resets the count. Emails are lowercased first so `A@x.com` and `a@x.com` are the same account
+
+Both return `Too many attempts. Try again in a few minutes`. A wrong password and an unknown email both return `Wrong email or password`.
+
+The IP counts live in the server's memory. They reset when the server restarts and aren't shared between servers.
+
 ## API
 
 All routes except auth need an `Authorization: Bearer <token>` header.
@@ -78,7 +104,7 @@ backend/
   src/garden.js        the garden rules (no database so it's easy to test)
   src/dates.js         date helpers
   src/routes/          API routes
-  test/                unit tests
+  test/                unit and API tests
 frontend/
   index.html           plain HTML page for testing
   app.js               talks to the API
@@ -95,8 +121,9 @@ frontend/
 - [x] Unit tests for the garden rules
 - [ ] Run it locally and try every route
 - [ ] Rename a habit
-- [ ] Tests for the API routes (supertest plus a test database)
-- [ ] Rate limit the login route
+- [x] Tests for the login protection (supertest plus a test database)
+- [ ] Tests for the other API routes
+- [x] Rate limit the login route
 
 ### Phase 2: Deploy early
 - [ ] Push to GitHub
