@@ -2,9 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { api, hasToken, logout, setLogoutHandler } from './api';
 import type { GardenData, Me, Mode, Plant } from './api';
 import AuthForm from './components/AuthForm';
+import Background from './components/Background';
+import GlassCard from './components/GlassCard';
 import Garden from './components/Garden';
 import HabitForm from './components/HabitForm';
 import ModeSelect from './components/ModeSelect';
+import styles from './App.module.css';
 
 export default function App() {
   const [me, setMe] = useState<Me | null>(null);
@@ -43,9 +46,11 @@ export default function App() {
     if (hasToken()) run(loadApp);
   }, [run, loadApp]);
 
-  async function handleAuth(action: 'login' | 'register', email: string, password: string) {
+  async function handleAuth(action: 'login' | 'register', email: string, password: string, remember: boolean) {
     await run(async () => {
-      await (action === 'login' ? api.login(email, password) : api.register(email, password));
+      await (action === 'login'
+        ? api.login(email, password, remember)
+        : api.register(email, password, remember));
       await loadApp();
     });
   }
@@ -79,22 +84,26 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>Pixel Garden</h1>
-      <p role="status">{message}</p>
-
-      {me ? (
-        <section>
-          <p>
-            Logged in as <strong>{me.email}</strong> <button onClick={logout}>Log out</button>
-          </p>
-          <ModeSelect mode={me.mode} onChange={handleMode} />
-          <HabitForm onAdd={handleAddHabit} />
-          {garden && <Garden garden={garden} onToggle={handleToggle} onDelete={handleDelete} />}
-        </section>
-      ) : (
-        <AuthForm onSubmit={handleAuth} />
-      )}
-    </main>
+    <>
+      <Background />
+      <main className={styles.page}>
+        {me ? (
+          <GlassCard wide>
+            <h1 className={styles.title}>Pixel Garden</h1>
+            <p className={styles.status} role="status">
+              {message}
+            </p>
+            <p>
+              Logged in as <strong>{me.email}</strong> <button onClick={logout}>Log out</button>
+            </p>
+            <ModeSelect mode={me.mode} onChange={handleMode} />
+            <HabitForm onAdd={handleAddHabit} />
+            {garden && <Garden garden={garden} onToggle={handleToggle} onDelete={handleDelete} />}
+          </GlassCard>
+        ) : (
+          <AuthForm onSubmit={handleAuth} error={message} onClearError={() => setMessage('')} />
+        )}
+      </main>
+    </>
   );
 }

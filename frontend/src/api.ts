@@ -37,18 +37,34 @@ export function setLogoutHandler(handler: () => void) {
   onLogout = handler;
 }
 
+// Remember me keeps the token in localStorage
+// Otherwise it goes in sessionStorage and is gone when the browser closes
+function getToken() {
+  return localStorage.getItem(TOKEN_KEY) ?? sessionStorage.getItem(TOKEN_KEY);
+}
+
+function saveToken(token: string, remember: boolean) {
+  clearToken();
+  (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, token);
+}
+
+function clearToken() {
+  localStorage.removeItem(TOKEN_KEY);
+  sessionStorage.removeItem(TOKEN_KEY);
+}
+
 export function hasToken() {
-  return localStorage.getItem(TOKEN_KEY) !== null;
+  return getToken() !== null;
 }
 
 export function logout() {
-  localStorage.removeItem(TOKEN_KEY);
+  clearToken();
   onLogout();
 }
 
 // Sends a request with the login token attached
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
-  const token = localStorage.getItem(TOKEN_KEY);
+  const token = getToken();
   const res = await fetch(`/api${path}`, {
     method,
     headers: {
@@ -67,18 +83,19 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
   return data as T;
 }
 
-async function auth(action: 'login' | 'register', email: string, password: string) {
+async function auth(action: 'login' | 'register', email: string, password: string, remember: boolean) {
   const { token } = await request<{ token: string }>(`/auth/${action}`, 'POST', {
     email,
     password,
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   });
-  localStorage.setItem(TOKEN_KEY, token);
+  saveToken(token, remember);
 }
 
 export const api = {
-  login: (email: string, password: string) => auth('login', email, password),
-  register: (email: string, password: string) => auth('register', email, password),
+  login: (email: string, password: string, remember: boolean) => auth('login', email, password, remember),
+  register: (email: string, password: string, remember: boolean) =>
+    auth('register', email, password, remember),
   getMe: () => request<Me>('/me'),
   setMode: (mode: Mode) => request<Me>('/me', 'PATCH', { mode }),
   getGarden: () => request<GardenData>('/garden'),

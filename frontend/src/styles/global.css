@@ -1,0 +1,119 @@
+/* The whole look lives here. Change a variable to restyle the app */
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Fonts */
+  --font-heading: 'Pixelify Sans', 'Courier New', monospace;
+  --font-body: 'Space Mono', 'Courier New', monospace;
+
+  /* Text sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 2.25rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Sizes */
+  --card-width: 26rem;
+  --card-width-wide: 40rem;
+  --input-height: 3rem;
+  --icon-size: 1.125rem;
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+  --blur-glass: 14px;
+
+  /* Text colors */
+  --color-text: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.75);
+
+  /* Background layers, top to bottom */
+  --color-sky-top: #2a0d5e;
+  --color-sky-middle: #6a2bb8;
+  --color-sky-bottom: #b05ee0;
+  --color-star: #ffffff;
+  --color-mountain-back: #7f4ad1;
+  --color-mountain-front: #6236b3;
+  --color-trees-back: #4a2492;
+  --color-trees-front: #2c1366;
+
+  /* Glass card */
+  --color-glass: rgba(255, 255, 255, 0.1);
+  --color-glass-border: rgba(255, 255, 255, 0.3);
+  --shadow-glass: 0 1rem 3rem rgba(20, 5, 50, 0.35);
+
+  /* Inputs and buttons */
+  --color-input-border: rgba(255, 255, 255, 0.45);
+  --color-input-focus: #ffffff;
+  --color-button: #ffffff;
+  --color-button-text: #3b1a7a;
+  --color-button-hover: #ece3ff;
+
+  /* Messages */
+  --color-error-bg: rgba(255, 90, 120, 0.2);
+  --color-error-border: rgba(255, 140, 160, 0.7);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-sky-top);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.1;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* Keeps sprites sharp when scaled up. Use on any pixel art img */
+.pixel {
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* Hidden on screen but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
