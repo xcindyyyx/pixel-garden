@@ -31,7 +31,16 @@ const frontTrees = treeRow(18, 360, 130, 220, 42);
 
 // Each layer is its own element so it can be swapped for a pixel art image later
 // To swap one, give its class a background-image in Background.module.css and remove the SVG
-export default function Background() {
+// "login" shows the summer pixel art image instead of the drawn night scene
+export default function Background({ scene = 'night' }: { scene?: 'night' | 'login' }) {
+  if (scene === 'login') {
+    return (
+      <div className={styles.background} aria-hidden="true">
+        <div className={styles.loginImage} />
+      </div>
+    );
+  }
+
   return (
     <div className={styles.background} aria-hidden="true">
       <div className={styles.sky} />

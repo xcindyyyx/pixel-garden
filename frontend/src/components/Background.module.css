@@ -90,3 +90,11 @@
 .treesFront {
   fill: var(--color-trees-front);
 }
+
+/* Login screen art. Anchored to the bottom so the grass and flowers always show */
+.loginImage {
+  position: absolute;
+  inset: 0;
+  background: #42a7c9 url('/assets/login-background.png') center bottom / cover no-repeat;
+  image-rendering: pixelated;
+}

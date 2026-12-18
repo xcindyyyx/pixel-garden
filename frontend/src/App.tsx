@@ -85,8 +85,8 @@ export default function App() {
 
   return (
     <>
-      <Background />
-      <main className={styles.page}>
+      <Background scene={me ? 'night' : 'login'} />
+      <main className={me ? styles.page : `${styles.page} ${styles.loginPage}`}>
         {me ? (
           <GlassCard wide>
             <h1 className={styles.title}>Pixel Garden</h1>
