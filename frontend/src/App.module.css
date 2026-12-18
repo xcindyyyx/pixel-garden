@@ -1,4 +1,4 @@
-/* Centers the card above the background layers */
+/* Centers the login panel above the background */
 .page {
   position: relative;
   z-index: 1;
@@ -6,16 +6,5 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  padding: var(--space-5) var(--space-4);
-}
-
-/* Logged in view. Just readable for now until the garden page is designed */
-.title {
-  margin-bottom: var(--space-4);
-  font-size: var(--text-xl);
-}
-
-.status {
-  min-height: 1.5em;
-  margin: 0 0 var(--space-3);
+  padding: var(--space-7) var(--space-4) var(--space-5);
 }

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { habitStatus, buildGarden, growthStage } = require('../src/garden');
+const { habitStatus, buildGarden, growthStage, longestRun } = require('../src/garden');
 const { daysBetween, addDays, todayIn } = require('../src/dates');
 
 const today = '2026-12-17';
@@ -124,4 +124,20 @@ test('hard mode wipes again the next day if nothing was done', () => {
   const done = [{ ...habits[0], days: [today] }];
   const g2 = buildGarden({ mode: 'hard', wipedOn: today, habits: done, today: nextDay });
   assert.strictEqual(g2.shouldWipe, false);
+});
+
+test('best streak is the longest run, even an old one', () => {
+  assert.strictEqual(longestRun([]), 0);
+  const days = [...daysEnding('2026-12-01', 6), ...daysEnding(today, 2)];
+  assert.strictEqual(longestRun(days), 6);
+  const status = habitStatus({ createdOn: '2026-11-01', days, today, mode: 'medium', wipedOn: null });
+  assert.strictEqual(status.bestStreak, 6);
+  assert.strictEqual(status.streak, 2);
+});
+
+test('recent days only keeps the last 30 days', () => {
+  const days = ['2026-11-17', '2026-11-18', '2026-12-10', today];
+  const status = habitStatus({ createdOn: '2026-11-01', days, today, mode: 'easy', wipedOn: null });
+  // 2026-11-17 is 30 days back, just outside the window
+  assert.deepStrictEqual(status.recentDays, ['2026-11-18', '2026-12-10', today]);
 });

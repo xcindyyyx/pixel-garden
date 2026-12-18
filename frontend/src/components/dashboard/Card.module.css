@@ -1,0 +1,20 @@
+.card {
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  background: var(--color-card);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow-card);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}

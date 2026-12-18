@@ -3,10 +3,7 @@ import { api, hasToken, logout, setLogoutHandler } from './api';
 import type { GardenData, Me, Mode, Plant } from './api';
 import AuthForm from './components/AuthForm';
 import Background from './components/Background';
-import GlassCard from './components/GlassCard';
-import Garden from './components/Garden';
-import HabitForm from './components/HabitForm';
-import ModeSelect from './components/ModeSelect';
+import Dashboard from './components/dashboard/Dashboard';
 import styles from './App.module.css';
 
 export default function App() {
@@ -83,26 +80,27 @@ export default function App() {
     });
   }
 
+  if (me) {
+    return (
+      <Dashboard
+        me={me}
+        garden={garden}
+        message={message}
+        onClearMessage={() => setMessage('')}
+        onModeChange={handleMode}
+        onAddHabit={handleAddHabit}
+        onToggle={handleToggle}
+        onDelete={handleDelete}
+        onLogout={logout}
+      />
+    );
+  }
+
   return (
     <>
-      <Background scene={me ? 'night' : 'login'} />
+      <Background />
       <main className={styles.page}>
-        {me ? (
-          <GlassCard wide>
-            <h1 className={styles.title}>Pixel Garden</h1>
-            <p className={styles.status} role="status">
-              {message}
-            </p>
-            <p>
-              Logged in as <strong>{me.email}</strong> <button onClick={logout}>Log out</button>
-            </p>
-            <ModeSelect mode={me.mode} onChange={handleMode} />
-            <HabitForm onAdd={handleAddHabit} />
-            {garden && <Garden garden={garden} onToggle={handleToggle} onDelete={handleDelete} />}
-          </GlassCard>
-        ) : (
-          <AuthForm onSubmit={handleAuth} error={message} onClearError={() => setMessage('')} />
-        )}
+        <AuthForm onSubmit={handleAuth} error={message} onClearError={() => setMessage('')} />
       </main>
     </>
   );

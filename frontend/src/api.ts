@@ -12,10 +12,14 @@ export interface Me {
 export interface Plant {
   id: number;
   name: string;
+  createdOn: string;
   doneToday: boolean;
   streak: number;
   missedDays: number;
   totalDays: number;
+  bestStreak: number;
+  // Days done in the last 30 days, like 2026-12-17
+  recentDays: string[];
   health: 'healthy' | 'wilted' | 'dead';
   stage: number;
   stageName: string;

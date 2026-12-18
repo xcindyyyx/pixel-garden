@@ -26,6 +26,20 @@ function runEndingOn(daySet, day) {
   return count;
 }
 
+// Longest run of days in a row anywhere in the sorted list
+function longestRun(days) {
+  let best = 0;
+  let run = 0;
+  for (let i = 0; i < days.length; i += 1) {
+    run = i > 0 && daysBetween(days[i - 1], days[i]) === 1 ? run + 1 : 1;
+    best = Math.max(best, run);
+  }
+  return best;
+}
+
+// How far back the dashboard looks for its charts and stats
+const RECENT_DAYS = 30;
+
 // Work out how one habit's plant is doing today
 // days is a sorted list of the days the habit was done
 function habitStatus({ createdOn, days, today, mode, wipedOn }) {
@@ -71,6 +85,9 @@ function habitStatus({ createdOn, days, today, mode, wipedOn }) {
     streak,
     missedDays,
     totalDays: counted.length,
+    bestStreak: longestRun(counted),
+    // Days done in the last 30 days, today included. Drives the week grid and 30 day stats
+    recentDays: counted.filter((d) => d > addDays(today, -RECENT_DAYS)),
     health,
     stage,
     stageName: STAGES[stage],
@@ -83,6 +100,7 @@ function buildGarden({ mode, wipedOn, habits, today }) {
   const plants = habits.map((habit) => ({
     id: habit.id,
     name: habit.name,
+    createdOn: habit.created_on,
     ...habitStatus({
       createdOn: habit.created_on,
       days: habit.days,
@@ -97,4 +115,4 @@ function buildGarden({ mode, wipedOn, habits, today }) {
   return { plants, shouldWipe };
 }
 
-module.exports = { STAGES, MODES, growthStage, habitStatus, buildGarden };
+module.exports = { STAGES, MODES, RECENT_DAYS, growthStage, longestRun, habitStatus, buildGarden };

@@ -1,0 +1,71 @@
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-1);
+  text-align: center;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.table tr:last-child th,
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.table thead th {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.table thead .today {
+  color: var(--color-text);
+  font-weight: 800;
+}
+
+.habitHead,
+.habit {
+  text-align: left !important;
+  white-space: nowrap;
+}
+
+.habit {
+  font-weight: 400;
+  padding-right: var(--space-4) !important;
+}
+
+.cell {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+  border: 2px solid transparent;
+  border-radius: 0.2rem;
+}
+
+.done {
+  border-color: rgba(58, 35, 38, 0.55);
+}
+
+.missed {
+  background: var(--color-empty);
+  border-color: var(--color-line);
+}
+
+.open {
+  border-color: var(--color-line);
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

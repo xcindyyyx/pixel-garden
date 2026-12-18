@@ -24,42 +24,50 @@
 
   /* Sizes */
   --card-width: 26rem;
-  --card-width-wide: 40rem;
   --input-height: 3rem;
   --icon-size: 1.125rem;
-  --radius-card: 1rem;
   --radius-pill: 999px;
-  --blur-glass: 14px;
 
   /* Text colors */
-  --color-text: #ffffff;
-  --color-text-muted: rgba(255, 255, 255, 0.75);
+  --color-text: #3a2326;
+  --color-text-muted: #6f5a55;
 
-  /* Background layers, top to bottom */
-  --color-sky-top: #2a0d5e;
-  --color-sky-middle: #6a2bb8;
-  --color-sky-bottom: #b05ee0;
-  --color-star: #ffffff;
-  --color-mountain-back: #7f4ad1;
-  --color-mountain-front: #6236b3;
-  --color-trees-back: #4a2492;
-  --color-trees-front: #2c1366;
+  /* Dashboard surfaces */
+  --color-page: #f6eee4;
+  --color-sidebar: #fdf8f1;
+  --color-card: #fffcf7;
+  --color-line: #eadfce;
+  --color-accent: #f3cba0;
+  --color-dark: #3b2224;
+  --color-dark-hover: #55323a;
+  --color-dark-text: #ffffff;
+  --color-empty: #efe3d3;
+  --color-hard: #a8384f;
+  --shadow-card: 0 4px 0 var(--color-line);
+  --radius-box: 0.625rem;
 
-  /* Glass card */
-  --color-glass: rgba(255, 255, 255, 0.1);
-  --color-glass-border: rgba(255, 255, 255, 0.3);
-  --shadow-glass: 0 1rem 3rem rgba(20, 5, 50, 0.35);
+  /* Garden scene */
+  --color-sky: #cfe6f3;
+  --color-grass: #6aaa4f;
+  --color-soil: #7a5233;
 
-  /* Inputs and buttons */
-  --color-input-border: rgba(255, 255, 255, 0.45);
-  --color-input-focus: #ffffff;
-  --color-button: #ffffff;
-  --color-button-text: #3b1a7a;
-  --color-button-hover: #ece3ff;
+  /* Frost banner */
+  --color-banner: #e4f2f9;
+  --color-banner-line: #a8cfe2;
+  --color-banner-text: #24586f;
+  --color-progress: #2e6b85;
+
+  /* Done habits */
+  --color-success: #5c8f5f;
+  --color-success-bg: #eef6ea;
+
+  /* Journal */
+  --color-journal: #fdf1f4;
+  --color-journal-line: #f2cfdb;
 
   /* Messages */
-  --color-error-bg: rgba(255, 90, 120, 0.2);
-  --color-error-border: rgba(255, 140, 160, 0.7);
+  --color-error-bg: rgba(196, 70, 82, 0.12);
+  --color-error-border: #c45a62;
 }
 
 *,
@@ -81,7 +89,7 @@ body {
   font-size: var(--text-md);
   line-height: 1.5;
   color: var(--color-text);
-  background: var(--color-sky-top);
+  background: var(--color-page);
   -webkit-font-smoothing: antialiased;
 }
 
