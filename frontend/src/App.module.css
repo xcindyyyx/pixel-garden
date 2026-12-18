@@ -9,16 +9,6 @@
   padding: var(--space-5) var(--space-4);
 }
 
-/* The summer sky is much brighter than the night scene,
-   so the card gets a darker tint to keep the white text readable */
-.loginPage {
-  --color-glass: rgba(20, 60, 85, 0.35);
-  --color-glass-border: rgba(255, 255, 255, 0.45);
-  --shadow-glass: 0 1rem 3rem rgba(10, 40, 60, 0.3);
-  --color-button-text: #1f5a73;
-  --color-button-hover: #e3f6fb;
-}
-
 /* Logged in view. Just readable for now until the garden page is designed */
 .title {
   margin-bottom: var(--space-4);

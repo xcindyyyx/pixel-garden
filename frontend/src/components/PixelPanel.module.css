@@ -1,0 +1,50 @@
+/* The panel art is 360x316 and drawn at its real size (each art pixel is already 4px).
+   It is cut into nine pieces so it can stretch to fit the form:
+   the corners (and the leaf in the bottom left) keep their size,
+   only the plain edges and the middle stretch */
+.panel {
+  /* Dark text and controls that read well on the peach panel */
+  --color-text: #4b2a2d;
+  --color-text-muted: #7d5a52;
+  --color-input-border: rgba(110, 62, 67, 0.45);
+  --color-input-focus: #6e3e43;
+  --color-button: #6e3e43;
+  --color-button-text: #fbe3c4;
+  --color-button-hover: #874f56;
+  --color-error-bg: rgba(196, 70, 82, 0.15);
+  --color-error-border: #c45a62;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: var(--card-width);
+  /* The art has a clear strip on the left for the leaf, so the left side needs more room.
+     Extra room at the bottom keeps text clear of the leaf */
+  padding: 3.5rem 2.5rem 4.5rem 3.5rem;
+  color: var(--color-text);
+}
+
+/* The art sits behind the content so the form can use the whole panel */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Slices from the source image: top, right, bottom, left */
+  /* Transparent so nothing shows if the image ever fails to load */
+  border: solid transparent;
+  border-width: 12px 12px 56px 72px;
+  border-image: url('/assets/large_panel.png') 12 12 56 72 fill / 12px 12px 56px 72px;
+  image-rendering: pixelated;
+}
+
+/* Sits on the top border near the right corner.
+   The frog is 56px tall, so -52px puts its feet just on the border */
+.frog {
+  position: absolute;
+  top: -52px;
+  right: 16px;
+  width: 112px;
+  height: 56px;
+  image-rendering: pixelated;
+}

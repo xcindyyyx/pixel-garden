@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import GlassCard from './GlassCard';
+import PixelPanel from './PixelPanel';
 import { EyeIcon, MailIcon } from './icons';
 import styles from './AuthForm.module.css';
 
@@ -39,7 +39,7 @@ export default function AuthForm({ onSubmit, error, onClearError }: Props) {
   }
 
   return (
-    <GlassCard>
+    <PixelPanel>
       <p className={styles.brand}>Pixel Garden</p>
       <h1 className={styles.title}>{isLogin ? 'Login' : 'Register'}</h1>
 
@@ -109,6 +109,6 @@ export default function AuthForm({ onSubmit, error, onClearError }: Props) {
           {isLogin ? 'Register' : 'Login'}
         </button>
       </p>
-    </GlassCard>
+    </PixelPanel>
   );
 }
